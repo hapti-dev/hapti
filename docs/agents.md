@@ -96,6 +96,7 @@ Any MCP client that supports remote servers over HTTP with custom headers can co
 | `list_recipes` | The recipes of this organisation, newest first: id, name, site, number of steps, uses. |
 | `get_balance` | The credit, in cents of US dollars: balance_cents, available_cents (what new tasks can still use once the open tasks hold their starting price), held_cents and paused_tasks (tasks waiting for credit, which start by themselves once credit is added). |
 | `get_account` | Start here when something does not work as expected: the organisation, the mode of this key (test or live), the API version, the credit in full (balance, available, held by open tasks, tasks paused for lack of credit, card saved, offered credit, automatic top up and its last error) and the prices. |
+| `get_task_files` | The files a finished task gave: documents the site let the agent download, such as invoices, receipts or certificates, and files the agent made. |
 | `get_task_steps` | Why a task did what it did: every step the agent took, in order, with its time and summary, the questions and approvals, the sites it reached and the ones refused, and how it ended. |
 | `list_requests` | The API calls made with keys of this mode in the last 30 days, newest first: method, path, HTTP status, duration and Request-Id. |
 | `get_request` | One API call by its Request-Id (the Request-Id header of every answer): its parameters, the body sent and the answer given, with passwords, tokens and file contents masked. |
@@ -108,6 +109,8 @@ Any MCP client that supports remote servers over HTTP with custom headers can co
 | `get_monitor` | A monitor with the current value of its website and its latest changes (what was added, removed or changed at each check). |
 
 The agent starts a task with `start_task`, then calls `get_task` with `wait_seconds` in a loop. When a task waits, the agent relays the question or the approval to the person and answers with `answer_task` or `approve_task`. It must never invent the answer.
+
+When a task gave documents, such as invoices, receipts or a page printed to PDF, `get_task_files` returns their content, so the agent can read them, and a `download_url` for each one that the person opens in a browser to download it. See [Files](files.md).
 
 ### When something goes wrong
 

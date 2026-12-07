@@ -59,7 +59,7 @@ Starts an agent that does the goal on the website, by sight, in a real browser. 
 
 ```json Response 201
 {
-  "id": "tsk_08b061ed7e634e89",
+  "id": "tsk_bc4e6267409c508b",
   "object": "task",
   "batch": null,
   "schedule": null,
@@ -91,8 +91,8 @@ Starts an agent that does the goal on the website, by sight, in a real browser. 
   "template": null,
   "created_by": {
     "type": "key",
-    "id": "key_f945e155abc99c61",
-    "hint": "hp_test_bNt…MCx9",
+    "id": "key_3ec2b281b107d3ae",
+    "hint": "hp_test_RMo…xssA",
     "name": "default test key",
     "owner_email": null
   },
@@ -102,7 +102,7 @@ Starts an agent that does the goal on the website, by sight, in a real browser. 
   "result": null,
   "files": [],
   "usage": null,
-  "created_at": "2026-11-26T15:48:59.507Z",
+  "created_at": "2026-12-07T23:03:16.721Z",
   "started_at": null,
   "finished_at": null
 }
@@ -133,7 +133,7 @@ Tasks of the key mode, newest first, paged with a cursor.
   "object": "list",
   "data": [
     {
-      "id": "tsk_08b061ed7e634e89",
+      "id": "tsk_bc4e6267409c508b",
       "object": "task",
       "batch": null,
       "schedule": null,
@@ -161,8 +161,8 @@ Tasks of the key mode, newest first, paged with a cursor.
       "template": null,
       "created_by": {
         "type": "key",
-        "id": "key_f945e155abc99c61",
-        "hint": "hp_test_bNt…MCx9",
+        "id": "key_3ec2b281b107d3ae",
+        "hint": "hp_test_RMo…xssA",
         "name": "default test key",
         "owner_email": null
       },
@@ -179,9 +179,9 @@ Tasks of the key mode, newest first, paged with a cursor.
       "usage": {
         "steps": 14
       },
-      "created_at": "2026-11-26T15:48:59.507Z",
-      "started_at": "2026-11-26T15:48:59.511Z",
-      "finished_at": "2026-11-26T15:48:59.527Z"
+      "created_at": "2026-12-07T23:03:16.721Z",
+      "started_at": "2026-12-07T23:03:16.726Z",
+      "finished_at": "2026-12-07T23:03:16.742Z"
     }
   ],
   "has_more": false,
@@ -254,7 +254,7 @@ The current state of a task, with its result once it is over.
 
 ```json Response 200
 {
-  "id": "tsk_08b061ed7e634e89",
+  "id": "tsk_bc4e6267409c508b",
   "object": "task",
   "batch": null,
   "schedule": null,
@@ -282,8 +282,8 @@ The current state of a task, with its result once it is over.
   "template": null,
   "created_by": {
     "type": "key",
-    "id": "key_f945e155abc99c61",
-    "hint": "hp_test_bNt…MCx9",
+    "id": "key_3ec2b281b107d3ae",
+    "hint": "hp_test_RMo…xssA",
     "name": "default test key",
     "owner_email": null
   },
@@ -300,9 +300,9 @@ The current state of a task, with its result once it is over.
   "usage": {
     "steps": 14
   },
-  "created_at": "2026-11-26T15:48:59.507Z",
-  "started_at": "2026-11-26T15:48:59.511Z",
-  "finished_at": "2026-11-26T15:48:59.527Z"
+  "created_at": "2026-12-07T23:03:16.721Z",
+  "started_at": "2026-12-07T23:03:16.726Z",
+  "finished_at": "2026-12-07T23:03:16.742Z"
 }
 ```
 
@@ -496,17 +496,57 @@ A file you gave in files when you created the task, as it was stored; images com
 | `id` | path | Task id, like tsk_9f2c41a07b3d5e18 |
 | `name` | path |  |
 
+## List the files of a task
+
+```http
+GET /v1/tasks/{id}/files
+```
+
+The files a finished task gave: documents the site let the agent download, and documents the agent kept from a page or made, such as a receipt printed to PDF or a CSV. Each has its size, its type, a url to download with your key and a download_url that works in any browser without a key until download_expires_at.
+
+| Parameter | In | Description |
+| --- | --- | --- |
+| `id` | path | Task id, like tsk_9f2c41a07b3d5e18 |
+
+## Download every file as a zip
+
+```http
+GET /v1/tasks/{id}/files.zip
+```
+
+All the files of a finished task in one zip archive, named as in task.files.
+
+| Parameter | In | Description |
+| --- | --- | --- |
+| `id` | path | Task id, like tsk_9f2c41a07b3d5e18 |
+
 ## Download a file
 
 ```http
 GET /v1/tasks/{id}/files/{name}
 ```
 
-A file the site gave during the task, listed in task.files.
+One file of task.files, with its own type and file name. Add inline=1 to open it in a browser instead of downloading it.
 
 | Parameter | In | Description |
 | --- | --- | --- |
 | `id` | path | Task id, like tsk_9f2c41a07b3d5e18 |
+| `name` | path |  |
+| `inline` | query | 1 to show the file in the browser |
+
+## Open a download link
+
+```http
+GET /v1/files/{task}/{expires}/{signature}/{name}
+```
+
+The download_url of a task file. It needs no key, so it can be given to a person or opened in a browser, an img tag or a fetch from any website; it stops working at download_expires_at (410), and reading the task again gives a fresh one.
+
+| Parameter | In | Description |
+| --- | --- | --- |
+| `task` | path |  |
+| `expires` | path |  |
+| `signature` | path |  |
 | `name` | path |  |
 
 ## Dispute a billed task

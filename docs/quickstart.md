@@ -95,7 +95,7 @@ A waiting task looks like this:
 
 ```json
 {
-  "id": "tsk_08b061ed7e634e89",
+  "id": "tsk_bc4e6267409c508b",
   "object": "task",
   "batch": null,
   "schedule": null,
@@ -121,15 +121,15 @@ A waiting task looks like this:
     "type": "question",
     "key": "policy_holder_phone",
     "text": "Which phone number should the insurer call?",
-    "action_url": "https://api.hapti.dev/act/tsk_08b061ed7e634e89.On4C9kUiLXVgYLsS.xRWmD0NbNc6WN4hRBdiaR3OQTRb1U9VZ"
+    "action_url": "https://api.hapti.dev/act/tsk_bc4e6267409c508b.On4C9kUiLXVgYLsS.cGjCgbCQ-P2ntxz6y3deAbxnJgub1CKh"
   },
   "learn": true,
   "used_recipe": null,
   "template": null,
   "created_by": {
     "type": "key",
-    "id": "key_f945e155abc99c61",
-    "hint": "hp_test_bNt…MCx9",
+    "id": "key_3ec2b281b107d3ae",
+    "hint": "hp_test_RMo…xssA",
     "name": "default test key",
     "owner_email": null
   },
@@ -139,8 +139,8 @@ A waiting task looks like this:
   "result": null,
   "files": [],
   "usage": null,
-  "created_at": "2026-11-26T15:48:59.507Z",
-  "started_at": "2026-11-26T15:48:59.511Z",
+  "created_at": "2026-12-07T23:03:16.721Z",
+  "started_at": "2026-12-07T23:03:16.726Z",
   "finished_at": null
 }
 ```
@@ -153,7 +153,7 @@ A finished task carries the answer, the structured data when you gave an `output
 
 ```json
 {
-  "id": "tsk_08b061ed7e634e89",
+  "id": "tsk_bc4e6267409c508b",
   "object": "task",
   "batch": null,
   "schedule": null,
@@ -181,8 +181,8 @@ A finished task carries the answer, the structured data when you gave an `output
   "template": null,
   "created_by": {
     "type": "key",
-    "id": "key_f945e155abc99c61",
-    "hint": "hp_test_bNt…MCx9",
+    "id": "key_3ec2b281b107d3ae",
+    "hint": "hp_test_RMo…xssA",
     "name": "default test key",
     "owner_email": null
   },
@@ -199,9 +199,9 @@ A finished task carries the answer, the structured data when you gave an `output
   "usage": {
     "steps": 14
   },
-  "created_at": "2026-11-26T15:48:59.507Z",
-  "started_at": "2026-11-26T15:48:59.511Z",
-  "finished_at": "2026-11-26T15:48:59.527Z"
+  "created_at": "2026-12-07T23:03:16.721Z",
+  "started_at": "2026-12-07T23:03:16.726Z",
+  "finished_at": "2026-12-07T23:03:16.742Z"
 }
 ```
 

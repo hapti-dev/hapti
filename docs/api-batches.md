@@ -28,7 +28,7 @@ Many tasks at once, from a list of tasks or from one template and a list of item
 
 ```json Response 201
 {
-  "id": "bat_419f5cef31f13f12",
+  "id": "bat_552c952b6c91b9c2",
   "object": "batch",
   "mode": "test",
   "name": "November invoices",
@@ -47,7 +47,7 @@ Many tasks at once, from a list of tasks or from one template and a list of item
     "cancelled": 0
   },
   "billed_cents": 0,
-  "created_at": "2026-11-26T15:48:59.546Z",
+  "created_at": "2026-12-07T23:03:16.763Z",
   "finished_at": null,
   "cancelled": false
 }

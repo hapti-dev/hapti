@@ -22,7 +22,7 @@ curl https://api.hapti.dev/v1/batches \
 
 ```json
 {
-  "id": "bat_419f5cef31f13f12",
+  "id": "bat_552c952b6c91b9c2",
   "object": "batch",
   "mode": "test",
   "name": "November invoices",
@@ -41,7 +41,7 @@ curl https://api.hapti.dev/v1/batches \
     "cancelled": 0
   },
   "billed_cents": 0,
-  "created_at": "2026-11-26T15:48:59.546Z",
+  "created_at": "2026-12-07T23:03:16.763Z",
   "finished_at": null,
   "cancelled": false
 }
@@ -70,7 +70,7 @@ curl https://api.hapti.dev/v1/schedules \
 
 ```json
 {
-  "id": "sch_4b6ece82587fed34",
+  "id": "sch_1b7b33f8bbcac655",
   "object": "schedule",
   "mode": "test",
   "name": "Monday report",
@@ -78,7 +78,7 @@ curl https://api.hapti.dev/v1/schedules \
   "cron": "0 8 * * 1",
   "timezone": "Europe/Lisbon",
   "paused": false,
-  "next_run_at": "2026-11-30T08:00:00.000Z",
+  "next_run_at": "2026-12-14T08:00:00.000Z",
   "until": null,
   "runs": 0,
   "last_task": null,
@@ -88,7 +88,7 @@ curl https://api.hapti.dev/v1/schedules \
     "url": "https://portal.example.com/reports",
     "goal": "Download the weekly report."
   },
-  "created_at": "2026-11-26T15:48:59.559Z"
+  "created_at": "2026-12-07T23:03:16.775Z"
 }
 ```
 

@@ -33,6 +33,7 @@ Every client is covered in [Build with AI agents](agents.md), and agent framewor
 | `list_recipes` | The recipes of this organisation, newest first: id, name, site, number of steps, uses. |
 | `get_balance` | The credit, in cents of US dollars: balance_cents, available_cents (what new tasks can still use once the open tasks hold their starting price), held_cents and paused_tasks (tasks waiting for credit, which start by themselves once credit is added). |
 | `get_account` | Start here when something does not work as expected: the organisation, the mode of this key (test or live), the API version, the credit in full (balance, available, held by open tasks, tasks paused for lack of credit, card saved, offered credit, automatic top up and its last error) and the prices. |
+| `get_task_files` | The files a finished task gave: documents the site let the agent download, such as invoices, receipts or certificates, and files the agent made. |
 | `get_task_steps` | Why a task did what it did: every step the agent took, in order, with its time and summary, the questions and approvals, the sites it reached and the ones refused, and how it ended. |
 | `list_requests` | The API calls made with keys of this mode in the last 30 days, newest first: method, path, HTTP status, duration and Request-Id. |
 | `get_request` | One API call by its Request-Id (the Request-Id header of every answer): its parameters, the body sent and the answer given, with passwords, tokens and file contents masked. |

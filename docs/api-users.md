@@ -28,7 +28,7 @@ Registers a person you act for, with their country, language and time zone. Task
   "object": "user",
   "id": "customer_42",
   "name": "Ana Silva",
-  "created_at": "2026-11-26T15:48:59.498Z",
+  "created_at": "2026-12-07T23:03:16.713Z",
   "mandate": null,
   "session": null,
   "profile": null,
@@ -37,7 +37,7 @@ Registers a person you act for, with their country, language and time zone. Task
     "timezone": "Europe/Lisbon",
     "country": "pt",
     "country_set": true,
-    "since": "2026-11-26T15:48:59.500Z"
+    "since": "2026-12-07T23:03:16.715Z"
   },
   "limits": null,
   "accounts": []
@@ -124,7 +124,7 @@ Records what the agent may do for the person without asking each time, and who a
     "sites": [],
     "given_by": "Ana Silva, in the app on 2026-11-20",
     "until": null,
-    "given_at": "2026-11-26T15:48:59.571Z"
+    "given_at": "2026-12-07T23:03:16.787Z"
   }
 }
 ```
@@ -179,7 +179,7 @@ Saves sign-in details in the vault, sealed. The agent types them in the browser;
   "has_username": true,
   "has_totp": false,
   "entered_by": "developer",
-  "updated_at": "2026-11-26T15:48:59.573Z"
+  "updated_at": "2026-12-07T23:03:16.789Z"
 }
 ```
 

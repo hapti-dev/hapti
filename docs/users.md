@@ -17,7 +17,7 @@ You do not need to create the person first: the first task with a new `user` cre
   "object": "user",
   "id": "customer_42",
   "name": "Ana Silva",
-  "created_at": "2026-11-26T15:48:59.498Z",
+  "created_at": "2026-12-07T23:03:16.713Z",
   "mandate": null,
   "session": null,
   "profile": null,
@@ -26,7 +26,7 @@ You do not need to create the person first: the first task with a new `user` cre
     "timezone": "Europe/Lisbon",
     "country": "pt",
     "country_set": true,
-    "since": "2026-11-26T15:48:59.500Z"
+    "since": "2026-12-07T23:03:16.715Z"
   },
   "limits": null,
   "accounts": []

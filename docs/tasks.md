@@ -46,7 +46,7 @@ The answer comes at once, before the agent starts:
 
 ```json
 {
-  "id": "tsk_08b061ed7e634e89",
+  "id": "tsk_bc4e6267409c508b",
   "object": "task",
   "batch": null,
   "schedule": null,
@@ -78,8 +78,8 @@ The answer comes at once, before the agent starts:
   "template": null,
   "created_by": {
     "type": "key",
-    "id": "key_f945e155abc99c61",
-    "hint": "hp_test_bNt…MCx9",
+    "id": "key_3ec2b281b107d3ae",
+    "hint": "hp_test_RMo…xssA",
     "name": "default test key",
     "owner_email": null
   },
@@ -89,7 +89,7 @@ The answer comes at once, before the agent starts:
   "result": null,
   "files": [],
   "usage": null,
-  "created_at": "2026-11-26T15:48:59.507Z",
+  "created_at": "2026-12-07T23:03:16.721Z",
   "started_at": null,
   "finished_at": null
 }

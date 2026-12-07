@@ -31,7 +31,7 @@ Runs the same task on a cron or every interval, in a time zone.
 
 ```json Response 201
 {
-  "id": "sch_4b6ece82587fed34",
+  "id": "sch_1b7b33f8bbcac655",
   "object": "schedule",
   "mode": "test",
   "name": "Monday report",
@@ -39,7 +39,7 @@ Runs the same task on a cron or every interval, in a time zone.
   "cron": "0 8 * * 1",
   "timezone": "Europe/Lisbon",
   "paused": false,
-  "next_run_at": "2026-11-30T08:00:00.000Z",
+  "next_run_at": "2026-12-14T08:00:00.000Z",
   "until": null,
   "runs": 0,
   "last_task": null,
@@ -49,7 +49,7 @@ Runs the same task on a cron or every interval, in a time zone.
     "url": "https://portal.example.com/reports",
     "goal": "Download the weekly report."
   },
-  "created_at": "2026-11-26T15:48:59.559Z"
+  "created_at": "2026-12-07T23:03:16.775Z"
 }
 ```
 

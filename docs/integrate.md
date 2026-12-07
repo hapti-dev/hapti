@@ -113,7 +113,7 @@ Starts an agent that does the goal on the website, by sight, in a real browser. 
 
 ```json Response 201
 {
-  "id": "tsk_08b061ed7e634e89",
+  "id": "tsk_bc4e6267409c508b",
   "object": "task",
   "batch": null,
   "schedule": null,
@@ -145,8 +145,8 @@ Starts an agent that does the goal on the website, by sight, in a real browser. 
   "template": null,
   "created_by": {
     "type": "key",
-    "id": "key_f945e155abc99c61",
-    "hint": "hp_test_bNt…MCx9",
+    "id": "key_3ec2b281b107d3ae",
+    "hint": "hp_test_RMo…xssA",
     "name": "default test key",
     "owner_email": null
   },
@@ -156,7 +156,7 @@ Starts an agent that does the goal on the website, by sight, in a real browser. 
   "result": null,
   "files": [],
   "usage": null,
-  "created_at": "2026-11-26T15:48:59.507Z",
+  "created_at": "2026-12-07T23:03:16.721Z",
   "started_at": null,
   "finished_at": null
 }
@@ -177,7 +177,7 @@ The current state of a task, with its result once it is over.
 
 ```json Response 200
 {
-  "id": "tsk_08b061ed7e634e89",
+  "id": "tsk_bc4e6267409c508b",
   "object": "task",
   "batch": null,
   "schedule": null,
@@ -205,8 +205,8 @@ The current state of a task, with its result once it is over.
   "template": null,
   "created_by": {
     "type": "key",
-    "id": "key_f945e155abc99c61",
-    "hint": "hp_test_bNt…MCx9",
+    "id": "key_3ec2b281b107d3ae",
+    "hint": "hp_test_RMo…xssA",
     "name": "default test key",
     "owner_email": null
   },
@@ -223,9 +223,9 @@ The current state of a task, with its result once it is over.
   "usage": {
     "steps": 14
   },
-  "created_at": "2026-11-26T15:48:59.507Z",
-  "started_at": "2026-11-26T15:48:59.511Z",
-  "finished_at": "2026-11-26T15:48:59.527Z"
+  "created_at": "2026-12-07T23:03:16.721Z",
+  "started_at": "2026-12-07T23:03:16.726Z",
+  "finished_at": "2026-12-07T23:03:16.742Z"
 }
 ```
 

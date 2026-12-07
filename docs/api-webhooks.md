@@ -28,7 +28,7 @@ An https address that receives the events you choose, signed with its own secret
 
 ```json Response 201
 {
-  "id": "we_14d949df05553008",
+  "id": "we_75c39c697e6314ee",
   "object": "webhook_endpoint",
   "url": "https://api.example.com/hooks/hapti",
   "events": [
@@ -46,7 +46,7 @@ An https address that receives the events you choose, signed with its own secret
   "mode": "test",
   "secret": "whsec_0f9c3a…",
   "previous_secret_expires_at": null,
-  "created_at": "2026-11-26T15:48:59.564Z"
+  "created_at": "2026-12-07T23:03:16.780Z"
 }
 ```
 

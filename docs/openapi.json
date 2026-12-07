@@ -101,7 +101,7 @@
                   "$ref": "#/components/schemas/Task"
                 },
                 "example": {
-                  "id": "tsk_08b061ed7e634e89",
+                  "id": "tsk_bc4e6267409c508b",
                   "object": "task",
                   "batch": null,
                   "schedule": null,
@@ -133,8 +133,8 @@
                   "template": null,
                   "created_by": {
                     "type": "key",
-                    "id": "key_f945e155abc99c61",
-                    "hint": "hp_test_bNt…MCx9",
+                    "id": "key_3ec2b281b107d3ae",
+                    "hint": "hp_test_RMo…xssA",
                     "name": "default test key",
                     "owner_email": null
                   },
@@ -144,7 +144,7 @@
                   "result": null,
                   "files": [],
                   "usage": null,
-                  "created_at": "2026-11-26T15:48:59.507Z",
+                  "created_at": "2026-12-07T23:03:16.721Z",
                   "started_at": null,
                   "finished_at": null
                 }
@@ -293,7 +293,7 @@
                   "object": "list",
                   "data": [
                     {
-                      "id": "tsk_08b061ed7e634e89",
+                      "id": "tsk_bc4e6267409c508b",
                       "object": "task",
                       "batch": null,
                       "schedule": null,
@@ -321,8 +321,8 @@
                       "template": null,
                       "created_by": {
                         "type": "key",
-                        "id": "key_f945e155abc99c61",
-                        "hint": "hp_test_bNt…MCx9",
+                        "id": "key_3ec2b281b107d3ae",
+                        "hint": "hp_test_RMo…xssA",
                         "name": "default test key",
                         "owner_email": null
                       },
@@ -339,9 +339,9 @@
                       "usage": {
                         "steps": 14
                       },
-                      "created_at": "2026-11-26T15:48:59.507Z",
-                      "started_at": "2026-11-26T15:48:59.511Z",
-                      "finished_at": "2026-11-26T15:48:59.527Z"
+                      "created_at": "2026-12-07T23:03:16.721Z",
+                      "started_at": "2026-12-07T23:03:16.726Z",
+                      "finished_at": "2026-12-07T23:03:16.742Z"
                     }
                   ],
                   "has_more": false,
@@ -451,7 +451,7 @@
                   "$ref": "#/components/schemas/Task"
                 },
                 "example": {
-                  "id": "tsk_08b061ed7e634e89",
+                  "id": "tsk_bc4e6267409c508b",
                   "object": "task",
                   "batch": null,
                   "schedule": null,
@@ -479,8 +479,8 @@
                   "template": null,
                   "created_by": {
                     "type": "key",
-                    "id": "key_f945e155abc99c61",
-                    "hint": "hp_test_bNt…MCx9",
+                    "id": "key_3ec2b281b107d3ae",
+                    "hint": "hp_test_RMo…xssA",
                     "name": "default test key",
                     "owner_email": null
                   },
@@ -497,9 +497,9 @@
                   "usage": {
                     "steps": 14
                   },
-                  "created_at": "2026-11-26T15:48:59.507Z",
-                  "started_at": "2026-11-26T15:48:59.511Z",
-                  "finished_at": "2026-11-26T15:48:59.527Z"
+                  "created_at": "2026-12-07T23:03:16.721Z",
+                  "started_at": "2026-12-07T23:03:16.726Z",
+                  "finished_at": "2026-12-07T23:03:16.742Z"
                 }
               }
             }
@@ -1296,6 +1296,122 @@
         }
       }
     },
+    "/v1/tasks/{id}/files": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "listTaskFiles",
+        "summary": "List the files of a task",
+        "description": "The files a finished task gave: documents the site let the agent download, and documents the agent kept from a page or made, such as a receipt printed to PDF or a CSV. Each has its size, its type, a url to download with your key and a download_url that works in any browser without a key until download_expires_at.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Task id, like tsk_9f2c41a07b3d5e18",
+            "schema": {
+              "type": "string",
+              "pattern": "^tsk_[0-9a-f]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The files",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "const": "list"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TaskFile"
+                      }
+                    },
+                    "has_more": {
+                      "type": "boolean"
+                    },
+                    "next_cursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/tasks/{id}/files.zip": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "downloadTaskFiles",
+        "summary": "Download every file as a zip",
+        "description": "All the files of a finished task in one zip archive, named as in task.files.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Task id, like tsk_9f2c41a07b3d5e18",
+            "schema": {
+              "type": "string",
+              "pattern": "^tsk_[0-9a-f]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The zip archive",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
     "/v1/tasks/{id}/files/{name}": {
       "get": {
         "tags": [
@@ -1303,7 +1419,7 @@
         ],
         "operationId": "getTaskFile",
         "summary": "Download a file",
-        "description": "A file the site gave during the task, listed in task.files.",
+        "description": "One file of task.files, with its own type and file name. Add inline=1 to open it in a browser instead of downloading it.",
         "parameters": [
           {
             "name": "id",
@@ -1319,6 +1435,15 @@
             "name": "name",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inline",
+            "in": "query",
+            "required": false,
+            "description": "1 to show the file in the browser",
             "schema": {
               "type": "string"
             }
@@ -1347,6 +1472,70 @@
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/files/{task}/{expires}/{signature}/{name}": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "openFileLink",
+        "summary": "Open a download link",
+        "description": "The download_url of a task file. It needs no key, so it can be given to a person or opened in a browser, an img tag or a fetch from any website; it stops working at download_expires_at (410), and reading the task again gives a fresh one.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "expires",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "signature",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Wrong link, or the file was deleted with the proof of the task"
+          },
+          "410": {
+            "description": "The link has expired"
           }
         }
       }
@@ -1562,7 +1751,7 @@
                   "$ref": "#/components/schemas/Batch"
                 },
                 "example": {
-                  "id": "bat_419f5cef31f13f12",
+                  "id": "bat_552c952b6c91b9c2",
                   "object": "batch",
                   "mode": "test",
                   "name": "November invoices",
@@ -1581,7 +1770,7 @@
                     "cancelled": 0
                   },
                   "billed_cents": 0,
-                  "created_at": "2026-11-26T15:48:59.546Z",
+                  "created_at": "2026-12-07T23:03:16.763Z",
                   "finished_at": null,
                   "cancelled": false
                 }
@@ -2574,7 +2763,7 @@
                   "$ref": "#/components/schemas/Schedule"
                 },
                 "example": {
-                  "id": "sch_4b6ece82587fed34",
+                  "id": "sch_1b7b33f8bbcac655",
                   "object": "schedule",
                   "mode": "test",
                   "name": "Monday report",
@@ -2582,7 +2771,7 @@
                   "cron": "0 8 * * 1",
                   "timezone": "Europe/Lisbon",
                   "paused": false,
-                  "next_run_at": "2026-11-30T08:00:00.000Z",
+                  "next_run_at": "2026-12-14T08:00:00.000Z",
                   "until": null,
                   "runs": 0,
                   "last_task": null,
@@ -2592,7 +2781,7 @@
                     "url": "https://portal.example.com/reports",
                     "goal": "Download the weekly report."
                   },
-                  "created_at": "2026-11-26T15:48:59.559Z"
+                  "created_at": "2026-12-07T23:03:16.775Z"
                 }
               }
             }
@@ -2915,7 +3104,7 @@
                   "object": "user",
                   "id": "customer_42",
                   "name": "Ana Silva",
-                  "created_at": "2026-11-26T15:48:59.498Z",
+                  "created_at": "2026-12-07T23:03:16.713Z",
                   "mandate": null,
                   "session": null,
                   "profile": null,
@@ -2924,7 +3113,7 @@
                     "timezone": "Europe/Lisbon",
                     "country": "pt",
                     "country_set": true,
-                    "since": "2026-11-26T15:48:59.500Z"
+                    "since": "2026-12-07T23:03:16.715Z"
                   },
                   "limits": null,
                   "accounts": []
@@ -3244,7 +3433,7 @@
                     "sites": [],
                     "given_by": "Ana Silva, in the app on 2026-11-20",
                     "until": null,
-                    "given_at": "2026-11-26T15:48:59.571Z"
+                    "given_at": "2026-12-07T23:03:16.787Z"
                   }
                 }
               }
@@ -3451,7 +3640,7 @@
                   "has_username": true,
                   "has_totp": false,
                   "entered_by": "developer",
-                  "updated_at": "2026-11-26T15:48:59.573Z"
+                  "updated_at": "2026-12-07T23:03:16.789Z"
                 }
               }
             }
@@ -4480,7 +4669,7 @@
                   "$ref": "#/components/schemas/WebhookEndpoint"
                 },
                 "example": {
-                  "id": "we_14d949df05553008",
+                  "id": "we_75c39c697e6314ee",
                   "object": "webhook_endpoint",
                   "url": "https://api.example.com/hooks/hapti",
                   "events": [
@@ -4498,7 +4687,7 @@
                   "mode": "test",
                   "secret": "whsec_0f9c3a…",
                   "previous_secret_expires_at": null,
-                  "created_at": "2026-11-26T15:48:59.564Z"
+                  "created_at": "2026-12-07T23:03:16.780Z"
                 }
               }
             }
@@ -5327,14 +5516,14 @@
                   "object": "list",
                   "data": [
                     {
-                      "id": "evt_f5cf79f50d4e8015e5668120",
+                      "id": "evt_f917fd12aaaa8d2bb9eaabb6",
                       "object": "event",
                       "type": "task.succeeded",
                       "api_version": "2026-11-22",
-                      "created_at": "2026-11-26T15:48:59.528Z",
+                      "created_at": "2026-12-07T23:03:16.743Z",
                       "mode": "test",
                       "data": {
-                        "id": "tsk_08b061ed7e634e89",
+                        "id": "tsk_bc4e6267409c508b",
                         "object": "task",
                         "batch": null,
                         "schedule": null,
@@ -5362,8 +5551,8 @@
                         "template": null,
                         "created_by": {
                           "type": "key",
-                          "id": "key_f945e155abc99c61",
-                          "hint": "hp_test_bNt…MCx9",
+                          "id": "key_3ec2b281b107d3ae",
+                          "hint": "hp_test_RMo…xssA",
                           "name": "default test key",
                           "owner_email": null
                         },
@@ -5380,9 +5569,9 @@
                         "usage": {
                           "steps": 14
                         },
-                        "created_at": "2026-11-26T15:48:59.507Z",
-                        "started_at": "2026-11-26T15:48:59.511Z",
-                        "finished_at": "2026-11-26T15:48:59.527Z"
+                        "created_at": "2026-12-07T23:03:16.721Z",
+                        "started_at": "2026-12-07T23:03:16.726Z",
+                        "finished_at": "2026-12-07T23:03:16.742Z"
                       }
                     }
                   ],
@@ -6211,6 +6400,38 @@
           }
         }
       },
+      "TaskFile": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Unique within the task: two documents with the same name become receipt.pdf and receipt-2.pdf"
+          },
+          "size": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "In bytes"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "description": "Path to download it with your key"
+          },
+          "download_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "A link that downloads it without a key, for a browser or a person"
+          },
+          "download_expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "Task": {
         "type": "object",
         "properties": {
@@ -6316,16 +6537,9 @@
           "files": {
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string"
-                },
-                "url": {
-                  "type": "string"
-                }
-              }
-            }
+              "$ref": "#/components/schemas/TaskFile"
+            },
+            "description": "The files the task gave, once it has ended"
           },
           "price_cents": {
             "type": "integer",
